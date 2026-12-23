@@ -41,8 +41,14 @@ def test_cynthia_loads_commands_and_cog_only_with_cymod_enabled(enabled):
             assert not errors
             assert not plugins.errors
             assert ("cymod.bouncer" in client.extensions) is enabled
-            for name in ("insight", "greet", "test_join"):
-                assert (client.tree.get_command(name) is not None) is enabled
+            group = client.tree.get_command("cymod")
+            assert (group is not None) is enabled
+            if enabled:
+                assert {command.name for command in group.commands} == {
+                    "insight",
+                    "greet",
+                    "testjoin",
+                }
         finally:
             await client.close()
 

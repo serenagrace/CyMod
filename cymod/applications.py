@@ -5,10 +5,16 @@ from discord import app_commands
 
 from cymod.insight import InsightView
 
+cymod = app_commands.Group(
+    name="cymod",
+    description="Member screening and moderation.",
+    guild_only=True,
+    default_permissions=discord.Permissions(manage_messages=True),
+)
 
-@app_commands.command()
-@app_commands.guild_only()
-@app_commands.default_permissions(administrator=True)
+
+@cymod.command(name="insight")
+@app_commands.checks.has_permissions(administrator=True)
 async def insight(interaction: discord.Interaction, userid: str):
     """Open an insight view for a member identified by Discord ID."""
     user = await interaction.client.fetch_user(int(userid))
@@ -23,9 +29,8 @@ async def insight(interaction: discord.Interaction, userid: str):
     await interaction.followup.send(view=InsightView(user, member, timeout=timeout))
 
 
-@app_commands.command()
-@app_commands.guild_only()
-@app_commands.default_permissions(manage_messages=True)
+@cymod.command(name="greet")
+@app_commands.checks.has_permissions(manage_messages=True)
 async def greet(interaction: discord.Interaction, userid: str):
     """Send a welcome message for a member identified by Discord ID."""
     member = await interaction.guild.fetch_member(int(userid))
@@ -56,9 +61,8 @@ async def greet(interaction: discord.Interaction, userid: str):
         await interaction.followup.send(embed=embed)
 
 
-@app_commands.command()
-@app_commands.guild_only()
-@app_commands.default_permissions(administrator=True)
+@cymod.command(name="testjoin")
+@app_commands.checks.has_permissions(administrator=True)
 async def test_join(interaction: discord.Interaction, userid: str):
     """Dispatch a member-join event for an existing server member."""
     member = interaction.guild.get_member(int(userid))
@@ -76,4 +80,4 @@ async def test_join(interaction: discord.Interaction, userid: str):
     interaction.client.dispatch("member_join", member)
 
 
-__application__ = [insight, greet, test_join]
+__application__ = [cymod]

@@ -4,7 +4,7 @@ Optional Discord member screening and moderation for Cynthia.
 
 ## Getting started
 
-Use Python 3.11 and compatible Cynthia 2.x. Merge into `plugins.toml` and
+Use Cynthia 2.3+ and Python 3.11. Merge into `plugins.toml` and
 restart through Cynthia's non-root environment:
 
 ```toml
@@ -20,8 +20,8 @@ It uses `general-chat` for greetings and `user-insights` for review.
 **How do I disable automatic screening?** Remove `Bouncer`. Removing the plugin
 entry disables its commands and cog after restart.
 
-**What can moderators use?** `/insight`, `/greet`, and `/test_join`, subject to
-Cynthia command access and Discord moderation permissions.
+**What can moderators use?** `/cymod insight`, `/cymod greet`, and
+`/cymod testjoin`, subject to Cynthia command access and Discord permissions.
 
 **Is this the LLM safety filter?** No; CyLLM owns that separately.
 
